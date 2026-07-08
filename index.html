@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>診断画面へ移動中...</title>
+    <!-- LINE LIFF SDKの読み込み -->
+    <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+    <script>
+        async function main() {
+            try {
+                // ★ご自身のLIFF IDに書き換えてください
+                await liff.init({ liffId: "2010639453-RWenZy5R" });
+                
+                if (!liff.isLoggedIn()) {
+                    liff.login();
+                } else {
+                    const profile = await liff.getProfile();
+                    const userId = profile.userId;
+                    
+                    // TallyのURLの末尾に、取得した本物のLINE IDを結合して強制ジャンプ！
+                    window.location.href = `https://tally.so/r/Y5y9jN?line_id=${userId}`;
+                }
+            } catch (error) {
+                console.error("LIFFの初期化に失敗しました", error);
+                document.body.innerHTML = `<p>エラーが発生しました。もう一度お試しください。(${error.message})</p>`;
+            }
+        }
+        window.onload = main;
+    </script>
+</head>
+<body>
+    <div style="text-align: center; margin-top: 50px; font-family: sans-serif;">
+        <p>診断画面へ移動しています...</p>
+        <p style="color: #666; font-size: 14px;">少々お待ちください。</p>
+    </div>
+</body>
+</html>
